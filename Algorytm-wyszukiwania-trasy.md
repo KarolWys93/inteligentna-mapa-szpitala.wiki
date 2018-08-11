@@ -43,3 +43,25 @@ Za pobieranie danych i dołączanie ich do grafu odpowiedzialna jest metoda `fet
 Obrazek
 
 Kolorem zielonym oznaczony jest węzeł początkowy, dla którego chcemy rozszerzyć graf. Strzałki symbolizują krawędzie grafu.
+
+## Przykład implementacji
+Poniżej przedstawiony został przykład kodu wykorzystującego opisane funkcje. Kod ten ma za zadanie wyszukać najkrótszą trasę między punktami o ID 2 oraz ID 7.
+
+```     
+        List<MapPoint> pathSearchResult = new ArrayList<>();
+        LocalDB database = LocalDB.getDatabase(getApplicationContext());
+        PathSearcher pathSearcher = new PathSearcher(getApplicationContext());
+        MapRepository repository = new MapRepositoryImpl(database);
+    
+        pathSearcher.getPath().observe(this, mapPoints -> {
+            pathSearchResult = mapPoints;
+            //Do other things when result is ready.
+        });
+        
+        MapPoint startPoint = repository.getPointByID(2);
+        MapPoint endPoint = repository.getPointByID(7);
+        
+        PathSearchAlgorithm algorithm = new DijkstraSearch(repository, startPoint, endPoint);
+
+        pathSearcher.startSearch(algorithm);
+```
