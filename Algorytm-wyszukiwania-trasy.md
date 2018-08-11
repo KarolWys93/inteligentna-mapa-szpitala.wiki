@@ -21,3 +21,25 @@ Pierwsza z nich przyjmuje jako argument instancję algorytmu. Jej zadaniem jest 
 
 **Uwaga!** - Obiekt klasy PathSearcher może obsługiwać tylko jedno wyszukiwanie trasy na raz! Próba wywołania metody `startSearch` zakończy się wyrzuceniem wyjątku `IllegalStateException`, jeżeli poprzednie wyznaczanie trasy nie zostało zakończone.
 
+## Implementacja algorytmów
+### DijkstraSearch 
+Klasa `DijkstraSearch` implementuje zmodyfikowany [algorytm Dijkstry](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) wyszukujący trasę od konkretnego punktu startowego, do konkretnego punktu końcowego. Niniejsza implementacja, oparta o kolejkę priorytetową, w przeciwieństwie do klasycznego algorytmu Dijkstry, wyznacza  najkrótszą trasę tylko do zadanego punktu, a także ładuje graf do pamięci w sposób leniwy ([lazy loading](https://en.wikipedia.org/wiki/Lazy_loading)). Algorytm w przeważającej części pracuje na id węzłów pobieranych z kolekcji obiektów krawędzi, które to posiadają id obu końców tejże krawędzi, oraz jej długość. 
+Poniżej przedstawiony został diagram przepływu:
+
+![diagram przepływu algorytmu Dijkstry](url)
+
+Jak widać, jest to algorytm Dijkstry, który zostaje przerwany w momencie napotkania węzła docelowego. W tym momencie nie ma potrzeby dalszego rozwijania grafu, gdyż interesująca ścieżka została już wyznaczona.
+
+Na diagramie przepływu można zobaczyć dwie funkcje wymagające szerszego opisu. Są to:
+- generowanie ścieżki
+- pobieranie krawędzi do grafu
+
+**Funkcja generowania ścieżki** - przyjmuje strukturę zawierającą sekwencję odwiedzin węzłów. Z tej struktury wyciągana jest lista id węzłów tworzących trasę. Lista ta uporządkowana jest w kolejności od punktu docelowego do startu. Następnie na podstawie tej listy, z bazy danych pobierana jest lista odpowiednich punktów na mapie (obiekty MapPoint), które są następnie sortowane w kolejności od startu do punktu docelowego. Posortowana lista obiektów MapPoint stanowi wyznaczoną trasę.
+
+**Funkcja pobierania krawędzi do grafu** - Aby algorytm wykorzystywał mniej pamięci operacyjnej urządzenia, zdecydowano, że graf krawędzi będzie pobierany z bazy danych stopniowo, w miarę postępu przeszukiwań. Dzięki temu, przy względnie nieodległych punktach startowym i docelowym, wczytana zostanie tylko niewielka część danych. Dane są pobierane i dodawane do lokalnej kopi grafu w dwóch sytuacjach: na początku algorytmu - w inicjalizacji, oraz wtedy, gdy algorytm próbuje pobrać z grafu krawędzie węzła, który w tym grafie nie istnieje. Wówczas następuje próba pobrania brakujących danych i rozszerzenie grafu o te właśnie dane.
+
+Za pobieranie danych i dołączanie ich do grafu odpowiedzialna jest metoda `fetchEdges`. Przyjmuje ona dwa parametry: id węzła dla którego ma pobrać dane, oraz "głębokość" pobierania. Wartość głębokości pobierania określa, na ile w głąb grafu ma zostać dokonane pobrane. Dla wartości głębokości mniejszej lub równej 0, graf jest rozszerzony tylko o krawędzie wychodzące od węzła o podanym id. Poniższy rysunek przedstawia koncepcje głębokości pobierania:
+
+Obrazek
+
+Kolorem zielonym oznaczony jest węzeł początkowy, dla którego chcemy rozszerzyć graf. Strzałki symbolizują krawędzie grafu.
