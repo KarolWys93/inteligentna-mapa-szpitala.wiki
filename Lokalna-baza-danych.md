@@ -21,3 +21,7 @@ Przy pierwszym uruchomieniu aplikacji, baza jest wypełniana danymi pochodzącym
 - `floorList.json`
 
 Pliki zawierają dane w formacie json w postaci tabeli obiektów.
+
+### Obrazy map
+
+Obrazy map przechowywane są w katalogu `assets/map-img/`. Obrazy muszą być w formacie png, a nazwa pliku powinna korespondować z numerem piętra którego dotyczy, np. dla piętra 0 plik powinien nazywać się `0.png`. Dla piętra 1 nazwa to `1.png` itd.
