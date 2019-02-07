@@ -26,7 +26,7 @@ Pierwsza z nich przyjmuje jako argument instancję algorytmu. Jej zadaniem jest 
 Klasa `DijkstraSearch` implementuje zmodyfikowany [algorytm Dijkstry](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) wyszukujący trasę od konkretnego punktu startowego, do konkretnego punktu końcowego. Niniejsza implementacja, oparta o kolejkę priorytetową, w przeciwieństwie do klasycznego algorytmu Dijkstry, wyznacza  najkrótszą trasę tylko do zadanego punktu, a także ładuje graf do pamięci w sposób leniwy ([lazy loading](https://en.wikipedia.org/wiki/Lazy_loading)). Algorytm w przeważającej części pracuje na id węzłów pobieranych z kolekcji obiektów krawędzi, które to posiadają id obu końców tejże krawędzi, oraz jej długość. 
 Poniżej przedstawiony został diagram przepływu:
 
-![diagram przepływu algorytmu Dijkstry](https://github.com/KNBEAN/inteligentna-mapa-szpitala/blob/docs_images/docs/images/dijkstra_algorithm.svg)
+![diagram przepływu algorytmu Dijkstry](images/dijkstra_algorithm.svg)
 
 Jak widać, jest to algorytm Dijkstry, który zostaje przerwany w momencie napotkania węzła docelowego. W tym momencie nie ma potrzeby dalszego rozwijania grafu, gdyż interesująca ścieżka została już wyznaczona.
 
@@ -40,7 +40,7 @@ Na diagramie przepływu można zobaczyć dwie funkcje wymagające szerszego opis
 
 Za pobieranie danych i dołączanie ich do grafu odpowiedzialna jest metoda `fetchEdges`. Przyjmuje ona dwa parametry: id węzła dla którego ma pobrać dane, oraz "głębokość" pobierania. Wartość głębokości pobierania określa, na ile w głąb grafu ma zostać dokonane pobrane. Dla wartości głębokości mniejszej lub równej 0, graf jest rozszerzony tylko o krawędzie wychodzące od węzła o podanym id. Poniższy rysunek przedstawia koncepcje głębokości pobierania:
 
-![Schemat działania "głebokości wyszukiwania"](https://github.com/KNBEAN/inteligentna-mapa-szpitala/blob/docs_images/docs/images/dijkstra_algorithm_data_fetch.svg)
+![Schemat działania "głebokości wyszukiwania"](images/dijkstra_algorithm_data_fetch.svg)
 
 Kolorem zielonym oznaczony jest węzeł początkowy, dla którego chcemy rozszerzyć graf. Strzałki symbolizują krawędzie grafu.
 

@@ -9,7 +9,7 @@ System zbudowany będzie z trzech głównych części:
 * Aplikacji serwerowej
 * Narzędzie administracyjne
 
-![Architektura systemu](https://github.com/KNBEAN/inteligentna-mapa-szpitala/blob/docs_images/docs/images/database_sync.png)
+![Architektura systemu](images/database_sync.png)
 
 **Aplikacja mobilna:** Wszystkie operacje takie jak przeglądanie lokacji na mapie szpitala czy odnajdywanie najkrótszej trasy odbywać się będą lokalnie na urządzeniu klienckim. Aplikacja będzie posiadać własną, lokalną kopię danych na której będzie pracować.
 
@@ -19,7 +19,7 @@ System zbudowany będzie z trzech głównych części:
 
 ## Architektura aplikacji klienckiej
 
-![Architektura aplikacji](https://github.com/KNBEAN/inteligentna-mapa-szpitala/blob/docs_images/docs/images/architecture_overview.png)
+![Architektura aplikacji](images/architecture_overview.png)
 
 Mobilna aplikacja kliencka składać się będzie z kilku głównych elementów. Są nimi:
 * warstwa graficznego interfejsu użytkownika - W jej skład wchodzą wszystkie aktywności aplikacji, w tym moduł wyświetlający mapę.

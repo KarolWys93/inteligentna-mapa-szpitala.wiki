@@ -1,6 +1,6 @@
 Struktura danych aplikacji została przedstawiona na poniższym rysunku:
 
-![schemat bazy](https://github.com/KNBEAN/inteligentna-mapa-szpitala/blob/docs_images/docs/images/entity_graph.png)
+![schemat bazy](images/entity_graph.png)
 
 Tabela **nodes** - zawiera węzły reprezentujące poszczególne punkty na mapie po których może poruszać się użytkownik. Węzły mogą być przypisane do określonej lokalizacji. Każdy węzeł może należeć tylko do jednej lub żadnej lokalizacji. Jeżeli węzeł nie ma przypisanej lokalizacji, to location_ID przyjmuje wartość -1.
 
