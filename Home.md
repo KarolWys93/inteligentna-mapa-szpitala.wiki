@@ -6,4 +6,4 @@ Spis treści:
 * [Warstwa repozytorium](https://github.com/KNBEAN/inteligentna-mapa-szpitala/wiki/Warstwa-repozytorium)
 * [Algorytm wyszukiwania trasy](https://github.com/KNBEAN/inteligentna-mapa-szpitala/wiki/Algorytm-wyszukiwania-trasy)
 
-Dokumentacja: [java-docs](https://knbean.github.io/inteligentna-mapa-szpitala/)
+Dokumentacja: [java-docs](https://KarolWys93.github.io/inteligentna-mapa-szpitala/)
